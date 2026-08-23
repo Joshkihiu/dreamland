@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ardhi — Genuine land, verified for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --soil:#A8431F;
+    --soil-dark:#7A3016;
+    --gold:#C98A2E;
+    --gold-light:#E8C077;
+    --forest:#223D2C;
+    --forest-dark:#152A1D;
+    --parchment:#F1E9D8;
+    --parchment-dark:#E4D8BE;
+    --ink:#221E19;
+    --ink-soft:#5B5347;
+    --stamp:#8B2E1F;
+    --line:rgba(34,30,25,0.16);
+    --white:#FFFCF6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans',sans-serif;
+    background:var(--parchment);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;color:var(--forest-dark);}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--soil);
+  }
+  .mono{font-family:'Space Mono',monospace;}
+  section{padding:88px 0;}
+
+  /* ===== Topographic texture ===== */
+  .contours{
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.13  0 0 0 0 0.24  0 0 0 0 0.17  0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--parchment);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;max-width:1180px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--forest-dark);}
+  .brand-mark{width:34px;height:34px;flex-shrink:0;}
+  .navlinks{display:flex;gap:36px;font-size:15px;font-weight:500;}
+  .navlinks a{position:relative;padding:4px 0;}
+  .navlinks a:hover{color:var(--soil);}
+  .navcta{display:flex;align-items:center;gap:18px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 26px;border-radius:3px;font-size:14.5px;font-weight:600;
+    border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease;
+    font-family:'Work Sans',sans-serif;
+  }
+  .btn-primary{background:var(--soil);color:var(--white);}
+  .btn-primary:hover{background:var(--soil-dark);}
+  .btn-ghost{border-color:var(--forest-dark);color:var(--forest-dark);}
+  .btn-ghost:hover{background:var(--forest-dark);color:var(--white);}
+  .btn-outline-parchment{border-color:rgba(255,252,246,0.55);color:var(--white);}
+  .btn-outline-parchment:hover{background:rgba(255,252,246,0.12);}
+  .navlink-phone{display:none;}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:var(--forest-dark);
+    color:var(--parchment);
+    position:relative;
+    overflow:hidden;
+    padding:0;
+  }
+  .hero-inner{
+    max-width:1180px;margin:0 auto;padding:96px 32px 0;
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;
+  }
+  .hero-eyebrow{color:var(--gold-light);}
+  .hero h1{
+    font-size:52px;line-height:1.06;margin:18px 0 22px;color:var(--parchment);
+    font-weight:600;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-light);font-weight:500;}
+  .hero p.lead{font-size:17px;color:rgba(241,233,216,0.78);max-width:440px;margin-bottom:34px;}
+  .hero-actions{display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:38px;padding-top:28px;border-top:1px solid rgba(241,233,216,0.18);}
+  .hero-stat b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--gold-light);font-weight:600;}
+  .hero-stat span{font-size:12.5px;color:rgba(241,233,216,0.65);}
+
+  .hero-visual{position:relative;height:520px;}
+  .deed-card{
+    position:absolute;
+    background:var(--parchment);
+    color:var(--ink);
+    border-radius:2px;
+    box-shadow:0 24px 50px rgba(0,0,0,0.35);
+  }
+  .deed-main{
+    width:100%;height:430px;top:20px;right:0;
+    background-image:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=900&auto=format&fit=crop');
+    background-size:cover;background-position:center;
+    border:6px solid var(--parchment);
+  }
+  .deed-tag{
+    position:absolute;bottom:-26px;left:-26px;
+    background:var(--white);
+    padding:18px 20px;width:230px;
+    box-shadow:0 16px 34px rgba(0,0,0,0.28);
+    border:1px solid var(--line);
+  }
+  .deed-tag .stamp-mini{
+    width:52px;height:52px;position:absolute;top:-20px;right:14px;
+  }
+  .deed-tag .code{font-size:11px;color:var(--ink-soft);}
+  .deed-tag .size{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin:4px 0 2px;}
+  .deed-tag .price{color:var(--soil);font-weight:700;font-family:'Space Mono',monospace;font-size:14px;}
+
+  /* ===== Trust strip ===== */
+  .trust-strip{
+    background:var(--forest);
+    color:var(--parchment);
+    padding:22px 0;
+  }
+  .trust-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:13.5px;}
+  .trust-row div{display:flex;align-items:center;gap:10px;color:rgba(241,233,216,0.88);}
+  .trust-row svg{flex-shrink:0;}
+
+  /* ===== Section headings ===== */
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:24px;flex-wrap:wrap;}
+  .section-head h2{font-size:34px;}
+  .section-head p{color:var(--ink-soft);max-width:440px;font-size:15px;margin-top:8px;}
+  .view-all{font-weight:600;font-size:14.5px;color:var(--soil);white-space:nowrap;border-bottom:1.5px solid var(--soil);padding-bottom:2px;}
+
+  /* ===== Listings ===== */
+  .listing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .listing{
+    background:var(--white);
+    border:1px solid var(--line);
+    position:relative;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .listing:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(34,30,25,0.14);}
+  .listing-photo{height:150px;background-size:cover;background-position:center;position:relative;}
+  .listing-badge{
+    position:absolute;top:12px;left:12px;
+    background:var(--forest-dark);color:var(--gold-light);
+    font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;
+    padding:5px 9px;text-transform:uppercase;
+  }
+  .stamp{
+    position:absolute;top:10px;right:10px;
+    width:58px;height:58px;
+    transform:rotate(-14deg);
+    opacity:0.94;
+  }
+  .perforation{
+    height:1px;
+    background-image:repeating-linear-gradient(to right, var(--line) 0 6px, transparent 6px 12px);
+    margin:0;
+  }
+  .listing-body{padding:16px 18px 20px;}
+  .listing-code{font-size:10.5px;color:var(--ink-soft);margin-bottom:6px;letter-spacing:.03em;}
+  .listing-loc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);margin-bottom:4px;}
+  .listing-size{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin-bottom:10px;color:var(--forest-dark);}
+  .listing-price{font-family:'Space Mono',monospace;font-weight:700;color:var(--soil);font-size:15px;margin-bottom:14px;}
+  .listing-cta{
+    display:block;text-align:center;padding:10px;border:1.3px solid var(--forest-dark);
+    font-size:13px;font-weight:600;color:var(--forest-dark);
+  }
+  .listing-cta:hover{background:var(--forest-dark);color:var(--white);}
+
+  /* ===== Why / verification ===== */
+  .why{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+  .why-item{padding:0 26px;border-right:1px dashed var(--line);}
+  .why-item:last-child{border-right:none;}
+  .why-item .num{font-family:'Space Mono',monospace;color:var(--gold);font-size:12px;margin-bottom:14px;}
+  .why-item .icon{margin-bottom:16px;}
+  .why-item h3{font-size:17px;margin-bottom:8px;}
+  .why-item p{font-size:13.8px;color:var(--ink-soft);}
+
+  /* ===== Process ===== */
+  .process{background:var(--parchment-dark);}
+  .process-track{display:flex;position:relative;justify-content:space-between;margin-top:20px;}
+  .process-track::before{
+    content:'';position:absolute;top:26px;left:5%;right:5%;height:1px;
+    background-image:repeating-linear-gradient(to right, var(--soil) 0 8px, transparent 8px 16px);
+  }
+  .process-step{width:18%;text-align:center;position:relative;z-index:1;}
+  .process-step .circle{
+    width:52px;height:52px;border-radius:50%;background:var(--forest-dark);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+    font-family:'Fraunces',serif;font-weight:600;font-size:18px;
+    border:4px solid var(--parchment-dark);
+  }
+  .process-step h3{font-size:14.5px;margin-bottom:6px;}
+  .process-step p{font-size:12.5px;color:var(--ink-soft);}
+
+  /* ===== Locations ===== */
+  .loc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .loc-card{position:relative;height:190px;overflow:hidden;background-size:cover;background-position:center;}
+  .loc-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(21,42,29,0.82), rgba(21,42,29,0.05) 55%);}
+  .loc-card .label{position:absolute;bottom:14px;left:14px;z-index:2;color:var(--white);}
+  .loc-card .label b{font-family:'Fraunces',serif;font-size:16px;display:block;}
+  .loc-card .label span{font-size:11px;font-family:'Space Mono',monospace;color:var(--gold-light);}
+
+  /* ===== Testimonials ===== */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi{background:var(--white);border:1px solid var(--line);padding:26px 24px;position:relative;}
+  .testi .quote-mark{font-family:'Fraunces',serif;font-size:44px;color:var(--gold);line-height:0.5;position:relative;top:14px;}
+  .testi p{font-size:14.5px;color:var(--ink);margin:12px 0 18px;}
+  .testi-person{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{width:38px;height:38px;border-radius:50%;background-size:cover;background-position:center;}
+  .testi-name{font-size:13.5px;font-weight:600;}
+  .testi-loc{font-size:11.5px;color:var(--ink-soft);}
+
+  /* ===== CTA band ===== */
+  .cta-band{background:var(--soil);color:var(--white);}
+  .cta-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;}
+  .cta-inner h2{color:var(--white);font-size:30px;}
+  .cta-inner p{color:rgba(255,252,246,0.82);margin-top:8px;font-size:14.5px;}
+  .cta-band .btn-primary{background:var(--forest-dark);}
+  .cta-band .btn-primary:hover{background:#0e1e14;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--forest-dark);color:rgba(241,233,216,0.75);padding:64px 0 0;}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(241,233,216,0.14);}
+  .foot-brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--parchment);margin-bottom:14px;}
+  .foot-grid p{font-size:13.5px;line-height:1.7;}
+  .foot-grid h4{font-family:'Work Sans',sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-light);margin-bottom:16px;}
+  .foot-grid ul{list-style:none;}
+  .foot-grid li{margin-bottom:10px;font-size:13.5px;}
+  .foot-grid li a:hover{color:var(--parchment);}
+  .foot-newsletter{display:flex;margin-top:12px;}
+  .foot-newsletter input{
+    flex:1;padding:11px 12px;border:1px solid rgba(241,233,216,0.25);background:transparent;color:var(--parchment);font-size:13px;
+  }
+  .foot-newsletter button{padding:11px 16px;background:var(--gold);color:var(--forest-dark);border:none;font-weight:700;font-size:13px;cursor:pointer;}
+  .foot-bottom{display:flex;justify-content:space-between;padding:22px 0;font-size:12.5px;flex-wrap:wrap;gap:10px;}
+  .foot-social{display:flex;gap:14px;}
+
+  /* ===== Responsive ===== */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;padding-top:64px;}
+    .hero-visual{height:360px;margin-top:20px;}
+    .navlinks{display:none;}
+    .listing-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .why-item{border-right:none;border-bottom:1px dashed var(--line);padding-bottom:26px;margin-bottom:26px;}
+    .loc-grid{grid-template-columns:repeat(3,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .process-track{flex-direction:column;gap:26px;}
+    .process-track::before{display:none;}
+    .process-step{width:100%;display:flex;align-items:center;gap:16px;text-align:left;}
+    .process-step .circle{margin:0;flex-shrink:0;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .hero h1{font-size:38px;}
+    .trust-row{justify-content:flex-start;}
+  }
+  @media (max-width:600px){
+    .wrap,.hero-inner,.nav{padding-left:20px;padding-right:20px;}
+    .listing-grid{grid-template-columns:1fr;}
+    .loc-grid{grid-template-columns:repeat(2,1fr);}
+    section{padding:56px 0;}
+    .section-head{flex-direction:column;align-items:flex-start;}
+    .cta-inner{flex-direction:column;align-items:flex-start;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <path d="M7 29 L7 13 L18 7 L34 11 L34 31 Z" stroke="#223D2C" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="7" cy="13" r="2.3" fill="#A8431F"/>
+        <circle cx="18" cy="7" r="2.3" fill="#A8431F"/>
+        <circle cx="34" cy="11" r="2.3" fill="#A8431F"/>
+        <circle cx="34" cy="31" r="2.3" fill="#A8431F"/>
+        <circle cx="7" cy="29" r="2.3" fill="#A8431F"/>
+      </svg>
+      Ardhi
+    </div>
+    <nav class="navlinks">
+      <a href="#listings">Listings</a>
+      <a href="#process">How it works</a>
+      <a href="#locations">Locations</a>
+      <a href="#trust">Verification</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="navcta">
+      <a class="btn btn-ghost" href="tel:+254700000000">+254 700 000 000</a>
+      <a class="btn btn-primary" href="#listings">Browse land</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow hero-eyebrow">Ardhi Verified Land</span>
+      <h1>Own land<br>you can <em>trust</em>.</h1>
+      <p class="lead">Every shamba on Ardhi is surveyed, title-checked, and stamped verified before it's listed — so you buy with the title deed, not just a promise.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#listings">View available plots</a>
+        <a class="btn btn-outline-parchment" href="#process">See how verification works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>1,240+</b><span>Title-verified parcels sold</span></div>
+        <div class="hero-stat"><b>18</b><span>Counties covered</span></div>
+        <div class="hero-stat"><b>0</b><span>Land-fraud disputes to date</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="deed-card deed-main"></div>
+      <div class="deed-tag">
+        <svg class="stamp-mini" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="27" fill="none" stroke="#8B2E1F" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="30" cy="30" r="20" fill="none" stroke="#8B2E1F" stroke-width="1.4"/>
+          <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#8B2E1F" font-weight="700">ARDHI</text>
+          <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#8B2E1F" font-weight="700">VERIFIED</text>
+        </svg>
+        <div class="code mono">PLOT/KJD/0472</div>
+        <div class="size">50 × 100 ft</div>
+        <div class="price">KES 850,000</div>
+      </div>
+    </div>
+  </div>
+  <div style="height:70px;"></div>
+</section>
+
+<div class="trust-strip" id="trust">
+  <div class="wrap trust-row">
+    <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6"/><circle cx="17" cy="17" r="3.2"/><path d="M15.3 19.8 13.6 23l3.4-1.5L20.4 23l-1.7-3.2"/></svg> Title deeds verified at the lands registry before listing</div>
+    <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V5"/><path d="M7 5l10 3.4-10 3.4"/><path d="M3 21h9" stroke-dasharray="1.6 2.4"/></svg> Licensed surveyors confirm every beacon</div>
+    <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20c3-6.5 5.5-3 7.5-8.5S13.5 3 18 2"/><circle cx="3.5" cy="20" r="1.3" fill="#E8C077" stroke="none"/><circle cx="18" cy="2" r="1.3" fill="#E8C077" stroke="none"/></svg> Site visits arranged before you commit</div>
+    <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c4.5 1.2 9 1.2 13-1"/><path d="M13.5 14.5 19 9a2.1 2.1 0 0 0-3-3l-5.5 5.5-1 4z"/></svg> Independent lawyer at transfer, on us</div>
+  </div>
+</div>
+
+<section id="listings" class="contours">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Available now</span>
+        <h2>Featured shambas</h2>
+        <p>A working sample — hook this grid up to your listings database and each card can pull live photos, pricing, and a plot reference code.</p>
+      </div>
+      <a class="view-all" href="#">View all listings →</a>
+    </div>
+
+    <div class="listing-grid">
+
+      <div class="listing">
+        <div class="listing-photo" style="background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=500&auto=format&fit=crop')">
+          <span class="listing-badge">Freehold</span>
+          <svg class="stamp" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="27" fill="none" stroke="#F1E9D8" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="30" cy="30" r="20" fill="none" stroke="#F1E9D8" stroke-width="1.4"/>
+            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#F1E9D8" font-weight="700">ARDHI</text>
+            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#F1E9D8" font-weight="700">VERIFIED</text>
+          </svg>
+        </div>
+        <div class="perforation"></div>
+        <div class="listing-body">
+          <div class="listing-code mono">PLOT/KJD/0472</div>
+          <div class="listing-loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:2px;"><path d="M12 21s7-7.6 7-12.4A7 7 0 0 0 5 8.6C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.6" r="2.3"/></svg> Kajiado, Ongata Rongai</div>
+          <div class="listing-size">50 × 100 ft</div>
+          <div class="listing-price">KES 850,000</div>
+          <a class="listing-cta" href="#">View title & photos</a>
+        </div>
+      </div>
+
+      <div class="listing">
+        <div class="listing-photo" style="background-image:url('https://images.unsplash.com/photo-1611418612389-3e442c6c8a26?q=80&w=500&auto=format&fit=crop')">
+          <span class="listing-badge">Agricultural</span>
+          <svg class="stamp" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="27" fill="none" stroke="#F1E9D8" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="30" cy="30" r="20" fill="none" stroke="#F1E9D8" stroke-width="1.4"/>
+            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#F1E9D8" font-weight="700">ARDHI</text>
+            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#F1E9D8" font-weight="700">VERIFIED</text>
+          </svg>
+        </div>
+        <div class="perforation"></div>
+        <div class="listing-body">
+          <div class="listing-code mono">PLOT/MKN/0118</div>
+          <div class="listing-loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:2px;"><path d="M12 21s7-7.6 7-12.4A7 7 0 0 0 5 8.6C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.6" r="2.3"/></svg> Machakos, Kangundo Rd</div>
+          <div class="listing-size">1 Acre</div>
+          <div class="listing-price">KES 1,450,000</div>
+          <a class="listing-cta" href="#">View title & photos</a>
+        </div>
+      </div>
+
+      <div class="listing">
+        <div class="listing-photo" style="background-image:url('https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?q=80&w=500&auto=format&fit=crop')">
+          <span class="listing-badge">Freehold</span>
+          <svg class="stamp" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="27" fill="none" stroke="#F1E9D8" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="30" cy="30" r="20" fill="none" stroke="#F1E9D8" stroke-width="1.4"/>
+            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#F1E9D8" font-weight="700">ARDHI</text>
+            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#F1E9D8" font-weight="700">VERIFIED</text>
+          </svg>
+        </div>
+        <div class="perforation"></div>
+        <div class="listing-body">
+          <div class="listing-code mono">PLOT/NNY/0093</div>
+          <div class="listing-loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:2px;"><path d="M12 21s7-7.6 7-12.4A7 7 0 0 0 5 8.6C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.6" r="2.3"/></svg> Nanyuki, Sipili Rd</div>
+          <div class="listing-size">1/8 Acre</div>
+          <div class="listing-price">KES 620,000</div>
+          <a class="listing-cta" href="#">View title & photos</a>
+        </div>
+      </div>
+
+      <div class="listing">
+        <div class="listing-photo" style="background-image:url('https://images.unsplash.com/photo-1614531341773-3bff8b7cb3fc?q=80&w=500&auto=format&fit=crop')">
+          <span class="listing-badge">Commercial</span>
+          <svg class="stamp" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="27" fill="none" stroke="#F1E9D8" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="30" cy="30" r="20" fill="none" stroke="#F1E9D8" stroke-width="1.4"/>
+            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#F1E9D8" font-weight="700">ARDHI</text>
+            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#F1E9D8" font-weight="700">VERIFIED</text>
+          </svg>
+        </div>
+        <div class="perforation"></div>
+        <div class="listing-body">
+          <div class="listing-code mono">PLOT/KTG/0261</div>
+          <div class="listing-loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:2px;"><path d="M12 21s7-7.6 7-12.4A7 7 0 0 0 5 8.6C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.6" r="2.3"/></svg> Kitengela, EPZ Rd</div>
+          <div class="listing-size">50 × 100 ft</div>
+          <div class="listing-price">KES 2,100,000</div>
+          <a class="listing-cta" href="#">View title & photos</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:52px;">
+      <div>
+        <span class="eyebrow">Why buyers choose Ardhi</span>
+        <h2>Land fraud ends with us.</h2>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="num mono">01</div>
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A8431F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6"/><circle cx="17" cy="17" r="3.4"/><path d="M15.2 20 13.4 23.2l3.6-1.6 3.6 1.6-1.8-3.2"/></svg></div>
+        <h3>Registry-checked titles</h3>
+        <p>We pull the official search on every parcel before it's listed — no speculative or disputed land ever reaches this site.</p>
+      </div>
+      <div class="why-item">
+        <div class="num mono">02</div>
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A8431F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V5"/><path d="M7 5l11 3.6L7 12.2"/><path d="M2.5 21h11" stroke-dasharray="1.6 2.4"/></svg></div>
+        <h3>Surveyed beacons</h3>
+        <p>A licensed surveyor confirms boundary beacons on the ground, so the size you buy is the size you get.</p>
+      </div>
+      <div class="why-item">
+        <div class="num mono">03</div>
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A8431F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="2.6"/><path d="M4.5 6v5.2c0 1.4 3.4 2.6 7.5 2.6s7.5-1.2 7.5-2.6V6"/><path d="M4.5 11.2v5.2c0 1.4 3.4 2.6 7.5 2.6s7.5-1.2 7.5-2.6v-5.2"/></svg></div>
+        <h3>Flexible payment plans</h3>
+        <p>Spread payment over 3, 6, or 12 months with no hidden charges, or pay in full for a discount.</p>
+      </div>
+      <div class="why-item">
+        <div class="num mono">04</div>
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A8431F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c4.5 1.2 9 1.2 13.5-1"/><path d="M13.8 14.2 20 8a2.2 2.2 0 0 0-3.1-3.1l-6.2 6.2-1 4z"/></svg></div>
+        <h3>A lawyer, on your side</h3>
+        <p>An independent conveyancing lawyer, paid for by Ardhi, handles your transfer — not a salesperson's paperwork.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:20px;">
+      <div>
+        <span class="eyebrow">The process</span>
+        <h2>From shortlist to title deed</h2>
+      </div>
+    </div>
+    <div class="process-track">
+      <div class="process-step">
+        <div class="circle">1</div>
+        <h3>Shortlist land</h3>
+        <p>Filter by county, size and budget.</p>
+      </div>
+      <div class="process-step">
+        <div class="circle">2</div>
+        <h3>Visit the site</h3>
+        <p>We arrange a guided visit, free.</p>
+      </div>
+      <div class="process-step">
+        <div class="circle">3</div>
+        <h3>Verify the title</h3>
+        <p>Get the registry search report.</p>
+      </div>
+      <div class="process-step">
+        <div class="circle">4</div>
+        <h3>Pay your way</h3>
+        <p>Cash or a staged payment plan.</p>
+      </div>
+      <div class="process-step">
+        <div class="circle">5</div>
+        <h3>Own it</h3>
+        <p>Transfer completes, deed in hand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="locations" class="contours">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Where we sell</span>
+        <h2>Popular counties</h2>
+      </div>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card" style="background-image:url('https://images.unsplash.com/photo-1598875905950-450df03adf58?q=80&w=400&auto=format&fit=crop')">
+        <div class="label"><b>Kajiado</b><span class="mono">42 plots</span></div>
+      </div>
+      <div class="loc-card" style="background-image:url('https://images.unsplash.com/photo-1570500420808-ee3240d5d3cc?q=80&w=400&auto=format&fit=crop')">
+        <div class="label"><b>Machakos</b><span class="mono">31 plots</span></div>
+      </div>
+      <div class="loc-card" style="background-image:url('https://images.unsplash.com/photo-1613061445510-e296bfedb73e?q=80&w=400&auto=format&fit=crop')">
+        <div class="label"><b>Nanyuki</b><span class="mono">19 plots</span></div>
+      </div>
+      <div class="loc-card" style="background-image:url('https://images.unsplash.com/photo-1602685234860-3d38ee425ae8?q=80&w=400&auto=format&fit=crop')">
+        <div class="label"><b>Naivasha</b><span class="mono">27 plots</span></div>
+      </div>
+      <div class="loc-card" style="background-image:url('https://images.unsplash.com/photo-1535078016039-9c10b96ba218?q=80&w=400&auto=format&fit=crop')">
+        <div class="label"><b>Kitengela</b><span class="mono">24 plots</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testis" style="background:var(--parchment-dark);">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:40px;">
+      <div>
+        <span class="eyebrow">From our buyers</span>
+        <h2>Bought with confidence</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="quote-mark">"</div>
+        <p>The registry search Ardhi shared before I paid a shilling made the whole difference — I'd been burned once before elsewhere.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background-image:url('https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=100&auto=format&fit=crop')"></div>
+          <div><div class="testi-name">David Mwangi</div><div class="testi-loc">Bought in Kajiado</div></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="quote-mark">"</div>
+        <p>I'm based in Doha and bought entirely by phone and video call. The site visit report and surveyor photos made it easy to trust.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background-image:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop')"></div>
+          <div><div class="testi-name">Grace Wanjiru</div><div class="testi-loc">Bought in Machakos</div></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="quote-mark">"</div>
+        <p>Paid over six months on the staircase plan with zero extra charges. The lawyer they assigned answered every question I had.</p>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background-image:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=100&auto=format&fit=crop')"></div>
+          <div><div class="testi-name">Peter Otieno</div><div class="testi-loc">Bought in Nanyuki</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>Your shamba is out there.</h2>
+      <p>Tell us your county and budget — we'll shortlist verified plots within 48 hours.</p>
+    </div>
+    <a class="btn btn-primary" href="#listings">Start your search</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+            <path d="M7 29 L7 13 L18 7 L34 11 L34 31 Z" stroke="#F1E9D8" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="7" cy="13" r="2.3" fill="#C98A2E"/>
+            <circle cx="18" cy="7" r="2.3" fill="#C98A2E"/>
+            <circle cx="34" cy="11" r="2.3" fill="#C98A2E"/>
+            <circle cx="34" cy="31" r="2.3" fill="#C98A2E"/>
+            <circle cx="7" cy="29" r="2.3" fill="#C98A2E"/>
+          </svg>
+          Ardhi
+        </div>
+        <p>Genuine, title-verified land across Kenya — sold with the paperwork done, not just promised.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#listings">Listings</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#locations">Locations</a></li>
+          <li><a href="#trust">Verification</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Counties</h4>
+        <ul>
+          <li><a href="#">Kajiado</a></li>
+          <li><a href="#">Machakos</a></li>
+          <li><a href="#">Nanyuki</a></li>
+          <li><a href="#">Naivasha</a></li>
+          <li><a href="#">Kitengela</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get updates</h4>
+        <p style="margin-bottom:14px;">New verified listings, straight to your inbox.</p>
+        <div class="foot-newsletter">
+          <input type="email" placeholder="you@email.com">
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ardhi. All rights reserved.</span>
+      <div class="foot-social">
+        <a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">X</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
