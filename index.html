@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ardhi — Genuine land, verified for you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#152A1D">
+<meta name="description" content="DreamLand — genuine, title-verified land across Kenya. Surveyed, registry-checked plots with title deed transfer, fully mobile-friendly.">
+<title>DreamLand — Genuine land, verified for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -23,8 +25,9 @@
     --line:rgba(34,30,25,0.16);
     --white:#FFFCF6;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
   html{scroll-behavior:smooth;}
+  html,body{overflow-x:hidden;}
   body{
     font-family:'Work Sans',sans-serif;
     background:var(--parchment);
@@ -44,7 +47,7 @@
     color:var(--soil);
   }
   .mono{font-family:'Space Mono',monospace;}
-  section{padding:88px 0;}
+  section{padding:88px 0;scroll-margin-top:72px;}
 
   /* ===== Topographic texture ===== */
   .contours{
@@ -59,7 +62,7 @@
   }
   .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;max-width:1180px;margin:0 auto;}
   .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--forest-dark);}
-  .brand-mark{width:34px;height:34px;flex-shrink:0;}
+  .brand-mark{width:36px;height:29px;flex-shrink:0;}
   .navlinks{display:flex;gap:36px;font-size:15px;font-weight:500;}
   .navlinks a{position:relative;padding:4px 0;}
   .navlinks a:hover{color:var(--soil);}
@@ -76,11 +79,29 @@
   .btn-ghost:hover{background:var(--forest-dark);color:var(--white);}
   .btn-outline-parchment{border-color:rgba(255,252,246,0.55);color:var(--white);}
   .btn-outline-parchment:hover{background:rgba(255,252,246,0.12);}
-  .navlink-phone{display:none;}
+  .navlink-phone{display:inline-flex;}
+  .nav-toggle{
+    display:none;flex-direction:column;justify-content:center;gap:4px;
+    width:38px;height:38px;border:1.5px solid var(--forest-dark);background:none;cursor:pointer;padding:0;
+    border-radius:3px;flex-shrink:0;
+  }
+  .nav-toggle span{display:block;width:16px;height:1.6px;background:var(--forest-dark);margin:0 auto;}
+  .mobile-menu{
+    display:none;flex-direction:column;
+    background:var(--parchment);border-top:1px solid var(--line);
+    padding:8px 20px 18px;
+  }
+  .mobile-menu a{padding:12px 0;font-size:15px;font-weight:500;border-bottom:1px solid var(--line);}
+  .mobile-menu.open{display:flex;}
 
   /* ===== Hero ===== */
   .hero{
     background:var(--forest-dark);
+    background-image:
+      linear-gradient(115deg, rgba(21,42,29,0.94) 0%, rgba(21,42,29,0.78) 52%, rgba(21,42,29,0.52) 100%),
+      url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1800&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
     color:var(--parchment);
     position:relative;
     overflow:hidden;
@@ -98,9 +119,11 @@
   .hero h1 em{font-style:italic;color:var(--gold-light);font-weight:500;}
   .hero p.lead{font-size:17px;color:rgba(241,233,216,0.78);max-width:440px;margin-bottom:34px;}
   .hero-actions{display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap;}
-  .hero-stats{display:flex;gap:38px;padding-top:28px;border-top:1px solid rgba(241,233,216,0.18);}
-  .hero-stat b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--gold-light);font-weight:600;}
-  .hero-stat span{font-size:12.5px;color:rgba(241,233,216,0.65);}
+  .hero-note{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+    font-size:15px;line-height:1.6;color:rgba(241,233,216,0.72);
+    max-width:420px;padding-top:26px;border-top:1px solid rgba(241,233,216,0.18);
+  }
 
   .hero-visual{position:relative;height:520px;}
   .deed-card{
@@ -129,16 +152,6 @@
   .deed-tag .code{font-size:11px;color:var(--ink-soft);}
   .deed-tag .size{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin:4px 0 2px;}
   .deed-tag .price{color:var(--soil);font-weight:700;font-family:'Space Mono',monospace;font-size:14px;}
-
-  /* ===== Trust strip ===== */
-  .trust-strip{
-    background:var(--forest);
-    color:var(--parchment);
-    padding:22px 0;
-  }
-  .trust-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:13.5px;}
-  .trust-row div{display:flex;align-items:center;gap:10px;color:rgba(241,233,216,0.88);}
-  .trust-row svg{flex-shrink:0;}
 
   /* ===== Section headings ===== */
   .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:24px;flex-wrap:wrap;}
@@ -256,9 +269,11 @@
 
   /* ===== Responsive ===== */
   @media (max-width:980px){
-    .hero-inner{grid-template-columns:1fr;padding-top:64px;}
-    .hero-visual{height:360px;margin-top:20px;}
+    .hero-inner{grid-template-columns:1fr;padding-top:56px;}
+    .hero-visual{height:340px;margin-top:16px;}
     .navlinks{display:none;}
+    .navlink-phone{display:none;}
+    .nav-toggle{display:flex;}
     .listing-grid{grid-template-columns:repeat(2,1fr);}
     .why-grid{grid-template-columns:repeat(2,1fr);}
     .why-item{border-right:none;border-bottom:1px dashed var(--line);padding-bottom:26px;margin-bottom:26px;}
@@ -269,17 +284,54 @@
     .process-step{width:100%;display:flex;align-items:center;gap:16px;text-align:left;}
     .process-step .circle{margin:0;flex-shrink:0;}
     .foot-grid{grid-template-columns:1fr 1fr;}
-    .hero h1{font-size:38px;}
-    .trust-row{justify-content:flex-start;}
+    .hero h1{font-size:36px;}
   }
   @media (max-width:600px){
-    .wrap,.hero-inner,.nav{padding-left:20px;padding-right:20px;}
+    .wrap,.hero-inner,.nav{padding-left:18px;padding-right:18px;}
     .listing-grid{grid-template-columns:1fr;}
-    .loc-grid{grid-template-columns:repeat(2,1fr);}
-    section{padding:56px 0;}
+    .why-grid{grid-template-columns:1fr;}
+    .why-item{padding:0;}
+    .loc-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    section{padding:48px 0;}
     .section-head{flex-direction:column;align-items:flex-start;}
+    .section-head h2{font-size:27px;}
     .cta-inner{flex-direction:column;align-items:flex-start;}
-    .foot-grid{grid-template-columns:1fr;}
+    .cta-inner h2{font-size:25px;}
+    .foot-grid{grid-template-columns:1fr;gap:32px;}
+    .hero-inner{padding-top:44px;}
+    .hero h1{font-size:31px;}
+    .hero p.lead{font-size:15.5px;}
+    .hero-visual{height:auto;padding-bottom:60px;}
+    .deed-main{height:280px;}
+    .deed-tag{position:static;margin-top:-40px;margin-left:16px;width:calc(100% - 48px);box-shadow:0 12px 26px rgba(0,0,0,0.3);}
+    .deed-tag .stamp-mini{top:-18px;right:16px;}
+    .hero-actions{flex-direction:column;align-items:stretch;}
+    .hero-actions .btn{width:100%;}
+    .hero-note{max-width:none;}
+    .nav{padding:14px max(16px,env(safe-area-inset-left)) 14px max(16px,env(safe-area-inset-right));}
+    .brand{font-size:19px;}
+    .navcta{gap:10px;}
+    .listing-photo{height:170px;}
+    .deed-main{height:240px;}
+    .foot-newsletter input{font-size:16px;}
+    .btn{padding:12px 20px;font-size:14px;}
+    .foot-bottom{flex-direction:column;align-items:flex-start;}
+    .process-step{padding:0;}
+  }
+  @media (hover:none){
+    .listing:hover{transform:none;box-shadow:none;}
+    .btn:hover{transform:none;}
+  }
+  @media (max-width:420px){
+    .hero h1{font-size:27px;line-height:1.12;}
+    .hero-visual{padding-bottom:44px;}
+    .deed-main{height:210px;}
+    .deed-tag{width:calc(100% - 32px);margin-left:10px;padding:15px 16px;}
+    .deed-tag .size{font-size:17px;}
+    .brand{font-size:17px;}
+    .section-head h2{font-size:24px;}
+    .loc-card{height:160px;}
+    .process-step .circle{width:46px;height:46px;font-size:16px;}
   }
 </style>
 </head>
@@ -288,45 +340,49 @@
 <header>
   <div class="nav">
     <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
-        <path d="M7 29 L7 13 L18 7 L34 11 L34 31 Z" stroke="#223D2C" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle cx="7" cy="13" r="2.3" fill="#A8431F"/>
-        <circle cx="18" cy="7" r="2.3" fill="#A8431F"/>
-        <circle cx="34" cy="11" r="2.3" fill="#A8431F"/>
-        <circle cx="34" cy="31" r="2.3" fill="#A8431F"/>
-        <circle cx="7" cy="29" r="2.3" fill="#A8431F"/>
+      <svg class="brand-mark" viewBox="0 0 40 32" fill="none">
+        <path d="M10 18a10 10 0 0 1 20 0" fill="#C98A2E"/>
+        <line x1="2" y1="18" x2="38" y2="18" stroke="#223D2C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M3 24c4.5-2 8-2 12 0s7.5 2 11.5 0s6.5-1.5 10.5-0.5" stroke="#223D2C" stroke-width="1.7" fill="none" stroke-linecap="round"/>
       </svg>
-      Ardhi
+      DreamLand
     </div>
-    <nav class="navlinks">
+    <nav class="navlinks" id="navlinks">
       <a href="#listings">Listings</a>
       <a href="#process">How it works</a>
       <a href="#locations">Locations</a>
-      <a href="#trust">Verification</a>
+      <a href="#why">Verification</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="navcta">
-      <a class="btn btn-ghost" href="tel:+254700000000">+254 700 000 000</a>
+      <a class="btn btn-ghost navlink-phone" href="tel:+254700000000">+254 700 000 000</a>
       <a class="btn btn-primary" href="#listings">Browse land</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#listings">Listings</a>
+    <a href="#process">How it works</a>
+    <a href="#locations">Locations</a>
+    <a href="#why">Verification</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+254700000000">+254 700 000 000</a>
+  </nav>
 </header>
 
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <span class="eyebrow hero-eyebrow">Ardhi Verified Land</span>
+      <span class="eyebrow hero-eyebrow">DreamLand Verified Land</span>
       <h1>Own land<br>you can <em>trust</em>.</h1>
-      <p class="lead">Every shamba on Ardhi is surveyed, title-checked, and stamped verified before it's listed — so you buy with the title deed, not just a promise.</p>
+      <p class="lead">Every shamba on DreamLand is surveyed, title-checked, and stamped verified before it's listed — so you buy with the title deed, not just a promise.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#listings">View available plots</a>
-        <a class="btn btn-outline-parchment" href="#process">See how verification works</a>
+        <a class="btn btn-outline-parchment" href="#why">See how verification works</a>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><b>1,240+</b><span>Title-verified parcels sold</span></div>
-        <div class="hero-stat"><b>18</b><span>Counties covered</span></div>
-        <div class="hero-stat"><b>0</b><span>Land-fraud disputes to date</span></div>
-      </div>
+      <p class="hero-note">Title-checked at the registry, surveyed on the ground, and handed to you with an independent lawyer at transfer — over 1,200 families already own their shamba this way.</p>
     </div>
     <div class="hero-visual">
       <div class="deed-card deed-main"></div>
@@ -334,8 +390,8 @@
         <svg class="stamp-mini" viewBox="0 0 60 60">
           <circle cx="30" cy="30" r="27" fill="none" stroke="#8B2E1F" stroke-width="2" stroke-dasharray="3 3"/>
           <circle cx="30" cy="30" r="20" fill="none" stroke="#8B2E1F" stroke-width="1.4"/>
-          <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#8B2E1F" font-weight="700">ARDHI</text>
-          <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#8B2E1F" font-weight="700">VERIFIED</text>
+          <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="4.4" fill="#8B2E1F" font-weight="700" letter-spacing="0.3">DREAMLAND</text>
+          <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.0" fill="#8B2E1F" font-weight="700" letter-spacing="0.3">VERIFIED</text>
         </svg>
         <div class="code mono">PLOT/KJD/0472</div>
         <div class="size">50 × 100 ft</div>
@@ -345,15 +401,6 @@
   </div>
   <div style="height:70px;"></div>
 </section>
-
-<div class="trust-strip" id="trust">
-  <div class="wrap trust-row">
-    <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6"/><circle cx="17" cy="17" r="3.2"/><path d="M15.3 19.8 13.6 23l3.4-1.5L20.4 23l-1.7-3.2"/></svg> Title deeds verified at the lands registry before listing</div>
-    <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V5"/><path d="M7 5l10 3.4-10 3.4"/><path d="M3 21h9" stroke-dasharray="1.6 2.4"/></svg> Licensed surveyors confirm every beacon</div>
-    <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20c3-6.5 5.5-3 7.5-8.5S13.5 3 18 2"/><circle cx="3.5" cy="20" r="1.3" fill="#E8C077" stroke="none"/><circle cx="18" cy="2" r="1.3" fill="#E8C077" stroke="none"/></svg> Site visits arranged before you commit</div>
-    <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E8C077" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c4.5 1.2 9 1.2 13-1"/><path d="M13.5 14.5 19 9a2.1 2.1 0 0 0-3-3l-5.5 5.5-1 4z"/></svg> Independent lawyer at transfer, on us</div>
-  </div>
-</div>
 
 <section id="listings" class="contours">
   <div class="wrap">
@@ -374,8 +421,8 @@
           <svg class="stamp" viewBox="0 0 60 60">
             <circle cx="30" cy="30" r="27" fill="none" stroke="#F1E9D8" stroke-width="2" stroke-dasharray="3 3"/>
             <circle cx="30" cy="30" r="20" fill="none" stroke="#F1E9D8" stroke-width="1.4"/>
-            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#F1E9D8" font-weight="700">ARDHI</text>
-            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#F1E9D8" font-weight="700">VERIFIED</text>
+            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="4.4" fill="#F1E9D8" font-weight="700" letter-spacing="0.3">DREAMLAND</text>
+            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.0" fill="#F1E9D8" font-weight="700" letter-spacing="0.3">VERIFIED</text>
           </svg>
         </div>
         <div class="perforation"></div>
@@ -394,8 +441,8 @@
           <svg class="stamp" viewBox="0 0 60 60">
             <circle cx="30" cy="30" r="27" fill="none" stroke="#F1E9D8" stroke-width="2" stroke-dasharray="3 3"/>
             <circle cx="30" cy="30" r="20" fill="none" stroke="#F1E9D8" stroke-width="1.4"/>
-            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#F1E9D8" font-weight="700">ARDHI</text>
-            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#F1E9D8" font-weight="700">VERIFIED</text>
+            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="4.4" fill="#F1E9D8" font-weight="700" letter-spacing="0.3">DREAMLAND</text>
+            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.0" fill="#F1E9D8" font-weight="700" letter-spacing="0.3">VERIFIED</text>
           </svg>
         </div>
         <div class="perforation"></div>
@@ -414,8 +461,8 @@
           <svg class="stamp" viewBox="0 0 60 60">
             <circle cx="30" cy="30" r="27" fill="none" stroke="#F1E9D8" stroke-width="2" stroke-dasharray="3 3"/>
             <circle cx="30" cy="30" r="20" fill="none" stroke="#F1E9D8" stroke-width="1.4"/>
-            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#F1E9D8" font-weight="700">ARDHI</text>
-            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#F1E9D8" font-weight="700">VERIFIED</text>
+            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="4.4" fill="#F1E9D8" font-weight="700" letter-spacing="0.3">DREAMLAND</text>
+            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.0" fill="#F1E9D8" font-weight="700" letter-spacing="0.3">VERIFIED</text>
           </svg>
         </div>
         <div class="perforation"></div>
@@ -434,8 +481,8 @@
           <svg class="stamp" viewBox="0 0 60 60">
             <circle cx="30" cy="30" r="27" fill="none" stroke="#F1E9D8" stroke-width="2" stroke-dasharray="3 3"/>
             <circle cx="30" cy="30" r="20" fill="none" stroke="#F1E9D8" stroke-width="1.4"/>
-            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="6.4" fill="#F1E9D8" font-weight="700">ARDHI</text>
-            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.6" fill="#F1E9D8" font-weight="700">VERIFIED</text>
+            <text x="30" y="26" text-anchor="middle" font-family="Space Mono, monospace" font-size="4.4" fill="#F1E9D8" font-weight="700" letter-spacing="0.3">DREAMLAND</text>
+            <text x="30" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.0" fill="#F1E9D8" font-weight="700" letter-spacing="0.3">VERIFIED</text>
           </svg>
         </div>
         <div class="perforation"></div>
@@ -452,11 +499,11 @@
   </div>
 </section>
 
-<section class="why">
+<section class="why" id="why">
   <div class="wrap">
     <div class="section-head" style="margin-bottom:52px;">
       <div>
-        <span class="eyebrow">Why buyers choose Ardhi</span>
+        <span class="eyebrow">Why buyers choose DreamLand</span>
         <h2>Land fraud ends with us.</h2>
       </div>
     </div>
@@ -483,7 +530,7 @@
         <div class="num mono">04</div>
         <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A8431F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c4.5 1.2 9 1.2 13.5-1"/><path d="M13.8 14.2 20 8a2.2 2.2 0 0 0-3.1-3.1l-6.2 6.2-1 4z"/></svg></div>
         <h3>A lawyer, on your side</h3>
-        <p>An independent conveyancing lawyer, paid for by Ardhi, handles your transfer — not a salesperson's paperwork.</p>
+        <p>An independent conveyancing lawyer, paid for by DreamLand, handles your transfer — not a salesperson's paperwork.</p>
       </div>
     </div>
   </div>
@@ -566,7 +613,7 @@
     <div class="testi-grid">
       <div class="testi">
         <div class="quote-mark">"</div>
-        <p>The registry search Ardhi shared before I paid a shilling made the whole difference — I'd been burned once before elsewhere.</p>
+        <p>The registry search DreamLand shared before I paid a shilling made the whole difference — I'd been burned once before elsewhere.</p>
         <div class="testi-person">
           <div class="testi-avatar" style="background-image:url('https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=100&auto=format&fit=crop')"></div>
           <div><div class="testi-name">David Mwangi</div><div class="testi-loc">Bought in Kajiado</div></div>
@@ -607,15 +654,12 @@
     <div class="foot-grid">
       <div>
         <div class="foot-brand">
-          <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
-            <path d="M7 29 L7 13 L18 7 L34 11 L34 31 Z" stroke="#F1E9D8" stroke-width="2.2" stroke-linejoin="round"/>
-            <circle cx="7" cy="13" r="2.3" fill="#C98A2E"/>
-            <circle cx="18" cy="7" r="2.3" fill="#C98A2E"/>
-            <circle cx="34" cy="11" r="2.3" fill="#C98A2E"/>
-            <circle cx="34" cy="31" r="2.3" fill="#C98A2E"/>
-            <circle cx="7" cy="29" r="2.3" fill="#C98A2E"/>
+          <svg width="26" height="22" viewBox="0 0 40 32" fill="none">
+            <path d="M10 18a10 10 0 0 1 20 0" fill="#C98A2E"/>
+            <line x1="2" y1="18" x2="38" y2="18" stroke="#F1E9D8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M3 24c4.5-2 8-2 12 0s7.5 2 11.5 0s6.5-1.5 10.5-0.5" stroke="#F1E9D8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
           </svg>
-          Ardhi
+          DreamLand
         </div>
         <p>Genuine, title-verified land across Kenya — sold with the paperwork done, not just promised.</p>
       </div>
@@ -625,7 +669,7 @@
           <li><a href="#listings">Listings</a></li>
           <li><a href="#process">How it works</a></li>
           <li><a href="#locations">Locations</a></li>
-          <li><a href="#trust">Verification</a></li>
+          <li><a href="#why">Verification</a></li>
         </ul>
       </div>
       <div>
@@ -648,7 +692,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Ardhi. All rights reserved.</span>
+      <span>© 2026 DreamLand. All rights reserved.</span>
       <div class="foot-social">
         <a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">X</a>
       </div>
@@ -656,5 +700,19 @@
   </div>
 </footer>
 
+<script>
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
 </body>
 </html>
